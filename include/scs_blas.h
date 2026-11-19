@@ -19,8 +19,15 @@ extern "C" {
 #define BLASSUFFIX _
 #endif
 
+#if defined(R_LANG) && !defined(SFLOAT)
+/* R: route all BLAS / LAPACK calls through the wrappers in scs_blas_r.c, which
+ * call R's declarations (R_ext/BLAS.h, R_ext/Lapack.h) including the hidden
+ * Fortran string-length arguments. */
+#define BLAS(x) scs_blas_d##x
+#define BLASI(x) scs_blas_id##x
+#define BLASC(x) scs_blas_z##x
 /* annoying hack because some preprocessors can't handle empty macros */
-#if defined(NOBLASSUFFIX) && NOBLASSUFFIX > 0
+#elif defined(NOBLASSUFFIX) && NOBLASSUFFIX > 0
 /* single or double precision */
 #ifndef SFLOAT
 #define BLAS(x) d##x
