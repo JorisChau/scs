@@ -285,6 +285,7 @@ set(${PROJECT_NAME}_SRC
     src/normalize.c
     src/rw.c
     src/scs.c
+    src/scs_blas_r.c
     src/scs_version.c
     src/util.c
     ${LINSYS}/csparse.c

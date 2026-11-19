@@ -3,7 +3,7 @@ include scs.mk
 
 # Base object files always included
 BASE_SCS_OBJECTS = \
-    src/util.o src/cones.o src/exp_cone.o src/aa.o src/rw.o src/linalg.o src/ctrlc.o src/scs_version.o src/normalize.o
+    src/util.o src/cones.o src/exp_cone.o src/aa.o src/rw.o src/linalg.o src/scs_blas_r.o src/ctrlc.o src/scs_version.o src/normalize.o
 
 # Spectral cones files, only included if USE_SPECTRAL_CONES=1
 SPECTRAL_CONES_OBJECTS = \
@@ -81,6 +81,7 @@ src/exp_cone.o	: src/exp_cone.c $(INC_FILES)
 src/aa.o	: src/aa.c $(INC_FILES)
 src/rw.o	: src/rw.c $(INC_FILES)
 src/linalg.o: src/linalg.c $(INC_FILES)
+src/scs_blas_r.o: src/scs_blas_r.c $(INC_FILES)
 src/ctrlc.o : src/ctrlc.c $(INC_FILES)
 src/scs_version.o: src/scs_version.c $(INC_FILES)
 
