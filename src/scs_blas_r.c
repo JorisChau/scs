@@ -163,6 +163,14 @@ void BLAS(gesvd)(const char *jobu, const char *jobvt, const blas_int *m,
                    info FCONE FCONE);
 }
 
+void BLASC(heev)(const char *jobz, const char *uplo, blas_int *n,
+                 double _Complex *a, blas_int *lda, scs_float *w,
+                 double _Complex *work, blas_int *lwork, scs_float *rwork,
+                 blas_int *info) {
+    F77_CALL(zheev)(jobz, uplo, n, (Rcomplex *)a, lda, w, (Rcomplex *)work, 
+                   lwork, rwork, info FCONE FCONE);
+}
+
 void BLASC(heevd)(const char *jobz, const char *uplo, blas_int *n,
                   double _Complex *a, blas_int *lda, scs_float *w,
                   double _Complex *cwork, blas_int *lcwork,
