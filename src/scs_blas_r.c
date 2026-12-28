@@ -109,6 +109,15 @@ void BLAS(gesv)(blas_int *n, blas_int *nrhs, scs_float *a, blas_int *lda,
     F77_CALL(dgesv)(n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
+void BLAS(gesdd)(const char *jobz, const blas_int *m, const blas_int *n,
+                 scs_float *a, const blas_int *lda, scs_float *s, scs_float *u,
+                 const blas_int *ldu, scs_float *vt, const blas_int *ldvt,
+                 scs_float *work, const blas_int *lwork, blas_int *iwork,
+                 blas_int *info) {
+    F77_CALL(dgesdd)(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, 
+                    work, lwork, iwork, info FCONE);
+}
+
 void BLAS(getrs)(const char *trans, const blas_int *n, const blas_int *nrhs,
                  const scs_float *a, const blas_int *lda, const blas_int *ipiv,
                  scs_float *b, const blas_int *ldb, blas_int *info) {
