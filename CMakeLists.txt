@@ -315,6 +315,7 @@ set(${PROJECT_NAME}_SRC
     src/ctrlc.c
     src/exp_cone.c
     src/linalg.c
+    src/scs_blas_r.c
     src/normalize.c
     src/rw.c
     src/scs.c

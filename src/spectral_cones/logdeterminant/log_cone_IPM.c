@@ -767,8 +767,12 @@ scs_int SCS(log_cone_IPM)(scs_float t0, scs_float v0, scs_float *x0,
     /* update iterates */
     memcpy(u1, u1_new, u1_dim * sizeof(*u1));
     r = rnew;
-    memcpy(z, z_new, 3 * sizeof(*z));
-    memcpy(s, s_new, 3 * sizeof(*s));
+    //memcpy(z, z_new, 3 * sizeof(*z));
+    //memcpy(s, s_new, 3 * sizeof(*s));
+    for (i = 0; i < m; ++i) {
+      z[i] = z_new[i];
+      s[i] = s_new[i];
+    }
 #ifdef SPECTRAL_DEBUG
     scs_printf("%d: %.7e, %.7e, %.7e, %f, %.3f \n", iter, gap, pres, dres,
                sigma, step_size);
