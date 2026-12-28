@@ -151,7 +151,7 @@ void BLAS(syevd)(const char *jobz, const char *uplo, blas_int *n, scs_float *a,
                  blas_int *lda, scs_float *w, scs_float *work, blas_int *lwork,
                  blas_int *iwork, blas_int *liwork, blas_int *info) {
     F77_CALL(dsyevd)(jobz, uplo, n, a, lda, w, work, lwork, 
-                iwork, liwork, info FCONE FCONE)
+                iwork, liwork, info FCONE FCONE);
 }
 
 void BLAS(gesvd)(const char *jobu, const char *jobvt, const blas_int *m,
